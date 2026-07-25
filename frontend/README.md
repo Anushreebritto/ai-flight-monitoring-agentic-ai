@@ -1,70 +1,245 @@
-# Getting Started with Create React App
+# 🚀 AI Flight Control Assistance System
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+> **An Agentic AI-powered Mission Control Dashboard for Real-Time Spacecraft Monitoring, Risk Prediction, Explainable AI (XAI), and Autonomous Decision Support.**
 
-## Available Scripts
+![Python](https://img.shields.io/badge/Python-3.11-blue)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688)
+![React](https://img.shields.io/badge/React-Frontend-61DAFB)
+![Machine Learning](https://img.shields.io/badge/Machine-Learning-orange)
+![WebSocket](https://img.shields.io/badge/WebSocket-Live%20Streaming-success)
+![Status](https://img.shields.io/badge/Project-Completed-brightgreen)
 
-In the project directory, you can run:
+---
 
-### `npm start`
+# 📌 Overview
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+The **AI Flight Control Assistance System** is an intelligent **Agentic AI-powered Mission Control platform** designed to monitor spacecraft telemetry, predict mission risks, detect anomalies, explain AI decisions, and assist mission operators through autonomous AI agents.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Unlike traditional monitoring systems, this project combines **Machine Learning**, **Explainable AI (XAI)**, and **Multi-Agent AI** to provide real-time decision support for space missions.
 
-### `npm test`
+---
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+# ✨ Key Features
 
-### `npm run build`
+* 🚀 Real-time spacecraft telemetry simulation
+* 🤖 Multi-Agent AI architecture
+* 📡 Live WebSocket telemetry streaming
+* ⚠️ Intelligent anomaly detection
+* 🧠 Machine Learning risk prediction
+* 🔍 Explainable AI (XAI)
+* 🎯 Autonomous decision engine
+* 👨‍🚀 AI Mission Advisor
+* 📊 Live mission statistics
+* 🌌 NASA-inspired Mission Control dashboard
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+---
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+# 🧠 System Architecture
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```text
+                 Spacecraft Telemetry
+                         │
+                         ▼
+              Monitoring Agent
+                         │
+        ┌────────────────┴────────────────┐
+        ▼                                 ▼
+Anomaly Detection Agent          ML Prediction Agent
+        │                                 │
+        └──────────────┬──────────────────┘
+                       ▼
+             Explainable AI Agent
+                       ▼
+               Decision Agent
+                       ▼
+            Mission Advisor Agent
+                       ▼
+            React Mission Dashboard
+```
 
-### `npm run eject`
+Each AI agent performs a dedicated responsibility, making the system modular, scalable, and easier to maintain.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+---
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+# 🤖 AI Agents
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+| Agent                       | Responsibility                                       |
+| --------------------------- | ---------------------------------------------------- |
+| 📡 Monitoring Agent         | Continuously monitors spacecraft telemetry           |
+| ⚠️ Anomaly Detection Agent  | Detects abnormal spacecraft behaviour                |
+| 🧠 ML Prediction Agent      | Predicts future mission risks using Machine Learning |
+| 🔍 Explainable AI Agent     | Explains why the AI predicted a particular risk      |
+| 🎯 Decision Agent           | Determines the best mission action                   |
+| 👨‍🚀 Mission Advisor Agent | Provides recommendations and operational guidance    |
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+---
 
-## Learn More
+# 📊 Dashboard Modules
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+The Mission Control Dashboard displays:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+* 🚀 Live Spacecraft Telemetry
+* 📡 Monitoring Alerts
+* ⚠️ Anomaly Detection
+* 🧠 ML Risk Prediction
+* 🔍 Explainable AI Analysis
+* 🎯 Decision Agent Output
+* 👨‍🚀 Mission Advisor Recommendations
+* 📈 Mission Statistics
 
-### Code Splitting
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+# 🛠️ Technology Stack
 
-### Analyzing the Bundle Size
+### Frontend
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+* React.js
+* JavaScript
+* CSS
+* WebSockets
 
-### Making a Progressive Web App
+### Backend
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+* FastAPI
+* Python
 
-### Advanced Configuration
+### Machine Learning
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+* Scikit-learn
+* Pandas
+* NumPy
+* Joblib
 
-### Deployment
+### AI Concepts
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+* Agentic AI
+* Explainable AI (XAI)
+* Predictive Analytics
+* Anomaly Detection
 
-### `npm run build` fails to minify
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+# 📂 Project Structure
+
+```text
+AI-Flight-Control-Assistance-System/
+
+├── backend/
+│   ├── main.py
+│   ├── simulator.py
+│   ├── models.py
+│   ├── anomaly_agent.py
+│   ├── ml_prediction_agent.py
+│   ├── explainable_ai_agent.py
+│   ├── mission_advisor_agent.py
+│   ├── schemas.py
+│   └── dataset/
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   └── package.json
+│
+└── README.md
+```
+
+---
+
+# 🚀 Getting Started
+
+## Backend
+
+```bash
+cd backend
+pip install -r requirements.txt
+uvicorn main:app --reload
+```
+
+Backend runs at:
+
+```text
+http://127.0.0.1:8000
+```
+
+---
+
+## Frontend
+
+```bash
+cd frontend
+npm install
+npm start
+```
+
+Frontend runs at:
+
+```text
+http://localhost:3000
+```
+
+---
+
+# 📈 Project Highlights
+
+* ✅ Multi-Agent AI System
+* ✅ Real-Time Telemetry Monitoring
+* ✅ Machine Learning Risk Prediction
+* ✅ Explainable AI (XAI)
+* ✅ Autonomous Decision Making
+* ✅ NASA-inspired Dashboard
+* ✅ FastAPI + React Architecture
+* ✅ Live WebSocket Communication
+
+---
+
+# 🚀 Live Demo
+
+**Deployment in progress.**
+
+The following will be added after deployment:
+
+* 🌐 Live Application
+* 📄 Downloadable Mission Report (PDF)
+* 📸 Dashboard Screenshots
+* 🎥 Project Demonstration Video
+
+---
+
+# 🔮 Future Enhancements
+
+* 📄 Downloadable Mission Report (PDF)
+* ☁️ Cloud Deployment
+* 🛰️ NASA Open API Integration
+* 🎙️ Voice-based Mission Assistant
+* 📊 Historical Mission Analytics
+* 🔐 Authentication & User Roles
+
+---
+
+# 🎓 Learning Outcomes
+
+This project demonstrates practical implementation of:
+
+* Agentic AI
+* Explainable AI (XAI)
+* Machine Learning
+* FastAPI
+* React
+* WebSockets
+* Real-Time Dashboards
+* Multi-Agent Systems
+* Predictive Decision Support
+
+---
+
+# 👩‍💻 Author
+
+**Anushree Britto**
+
+Final Year B.E. Artificial Intelligence & Data Science
+
+GitHub: https://github.com/Anushreebritto
+
+---
+
+## ⭐ If you found this project interesting, please consider giving it a star!
