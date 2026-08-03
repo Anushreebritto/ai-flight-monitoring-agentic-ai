@@ -1,245 +1,92 @@
-# 🚀 AI Flight Control Assistance System
+# AI-Powered Flight Controller Assistance System (AFCAS)
 
-> **An Agentic AI-powered Mission Control Dashboard for Real-Time Spacecraft Monitoring, Risk Prediction, Explainable AI (XAI), and Autonomous Decision Support.**
+A NASA Mission Control–style dashboard for real-time flight telemetry, multi-agent AI monitoring, and mission risk prediction.
 
-![Python](https://img.shields.io/badge/Python-3.11-blue)
-![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688)
-![React](https://img.shields.io/badge/React-Frontend-61DAFB)
-![Machine Learning](https://img.shields.io/badge/Machine-Learning-orange)
-![WebSocket](https://img.shields.io/badge/WebSocket-Live%20Streaming-success)
-![Status](https://img.shields.io/badge/Project-Completed-brightgreen)
+## Stack
+- React 18 (functional components + hooks)
+- Tailwind CSS (custom mission-control design tokens)
+- Recharts (live telemetry plots)
+- Axios (API integration)
 
----
-
-# 📌 Overview
-
-The **AI Flight Control Assistance System** is an intelligent **Agentic AI-powered Mission Control platform** designed to monitor spacecraft telemetry, predict mission risks, detect anomalies, explain AI decisions, and assist mission operators through autonomous AI agents.
-
-Unlike traditional monitoring systems, this project combines **Machine Learning**, **Explainable AI (XAI)**, and **Multi-Agent AI** to provide real-time decision support for space missions.
-
----
-
-# ✨ Key Features
-
-* 🚀 Real-time spacecraft telemetry simulation
-* 🤖 Multi-Agent AI architecture
-* 📡 Live WebSocket telemetry streaming
-* ⚠️ Intelligent anomaly detection
-* 🧠 Machine Learning risk prediction
-* 🔍 Explainable AI (XAI)
-* 🎯 Autonomous decision engine
-* 👨‍🚀 AI Mission Advisor
-* 📊 Live mission statistics
-* 🌌 NASA-inspired Mission Control dashboard
-
----
-
-# 🧠 System Architecture
-
-```text
-                 Spacecraft Telemetry
-                         │
-                         ▼
-              Monitoring Agent
-                         │
-        ┌────────────────┴────────────────┐
-        ▼                                 ▼
-Anomaly Detection Agent          ML Prediction Agent
-        │                                 │
-        └──────────────┬──────────────────┘
-                       ▼
-             Explainable AI Agent
-                       ▼
-               Decision Agent
-                       ▼
-            Mission Advisor Agent
-                       ▼
-            React Mission Dashboard
-```
-
-Each AI agent performs a dedicated responsibility, making the system modular, scalable, and easier to maintain.
-
----
-
-# 🤖 AI Agents
-
-| Agent                       | Responsibility                                       |
-| --------------------------- | ---------------------------------------------------- |
-| 📡 Monitoring Agent         | Continuously monitors spacecraft telemetry           |
-| ⚠️ Anomaly Detection Agent  | Detects abnormal spacecraft behaviour                |
-| 🧠 ML Prediction Agent      | Predicts future mission risks using Machine Learning |
-| 🔍 Explainable AI Agent     | Explains why the AI predicted a particular risk      |
-| 🎯 Decision Agent           | Determines the best mission action                   |
-| 👨‍🚀 Mission Advisor Agent | Provides recommendations and operational guidance    |
-
----
-
-# 📊 Dashboard Modules
-
-The Mission Control Dashboard displays:
-
-* 🚀 Live Spacecraft Telemetry
-* 📡 Monitoring Alerts
-* ⚠️ Anomaly Detection
-* 🧠 ML Risk Prediction
-* 🔍 Explainable AI Analysis
-* 🎯 Decision Agent Output
-* 👨‍🚀 Mission Advisor Recommendations
-* 📈 Mission Statistics
-
----
-
-# 🛠️ Technology Stack
-
-### Frontend
-
-* React.js
-* JavaScript
-* CSS
-* WebSockets
-
-### Backend
-
-* FastAPI
-* Python
-
-### Machine Learning
-
-* Scikit-learn
-* Pandas
-* NumPy
-* Joblib
-
-### AI Concepts
-
-* Agentic AI
-* Explainable AI (XAI)
-* Predictive Analytics
-* Anomaly Detection
-
----
-
-# 📂 Project Structure
-
-```text
-AI-Flight-Control-Assistance-System/
-
-├── backend/
-│   ├── main.py
-│   ├── simulator.py
-│   ├── models.py
-│   ├── anomaly_agent.py
-│   ├── ml_prediction_agent.py
-│   ├── explainable_ai_agent.py
-│   ├── mission_advisor_agent.py
-│   ├── schemas.py
-│   └── dataset/
-│
-├── frontend/
-│   ├── src/
-│   ├── public/
-│   └── package.json
-│
-└── README.md
-```
-
----
-
-# 🚀 Getting Started
-
-## Backend
+## Getting started
 
 ```bash
-cd backend
-pip install -r requirements.txt
-uvicorn main:app --reload
-```
-
-Backend runs at:
-
-```text
-http://127.0.0.1:8000
-```
-
----
-
-## Frontend
-
-```bash
-cd frontend
 npm install
 npm start
 ```
 
-Frontend runs at:
+The app runs at `http://localhost:3000`.
 
-```text
-http://localhost:3000
+To build for production:
+
+```bash
+npm run build
 ```
 
----
+## Backend integration
 
-# 📈 Project Highlights
+The dashboard expects a backend running at `http://127.0.0.1:8000` with two endpoints:
 
-* ✅ Multi-Agent AI System
-* ✅ Real-Time Telemetry Monitoring
-* ✅ Machine Learning Risk Prediction
-* ✅ Explainable AI (XAI)
-* ✅ Autonomous Decision Making
-* ✅ NASA-inspired Dashboard
-* ✅ FastAPI + React Architecture
-* ✅ Live WebSocket Communication
+**GET /telemetry**
+```json
+{
+  "telemetry": {
+    "altitude": 408000,
+    "velocity": 7660,
+    "fuel": 72.5,
+    "temperature": 21.3,
+    "battery": 88.1,
+    "risk_score": 24.0,
+    "risk_level": "NOMINAL",
+    "timestamp": "2026-06-17T12:00:00Z"
+  },
+  "alerts": [{ "level": "WARNING", "message": "..." }],
+  "anomaly": { "detected": false, "type": null, "severity": "NONE" },
+  "ml_prediction": { "next_anomaly_probability": 0.12, "trend": "STABLE", "horizon_minutes": 15 },
+  "decision": { "action": "Maintain current trajectory.", "confidence": 0.91 }
+}
+```
 
----
+**POST /predict**
+Request:
+```json
+{ "altitude": 408000, "velocity": 7660, "fuel": 72.5, "temperature": 21.3, "battery": 88.1 }
+```
+Response:
+```json
+{ "risk_level": "NOMINAL", "confidence": 91.2, "recommended_action": "Continue standard monitoring." }
+```
 
-# 🚀 Live Demo
+### Graceful fallback
 
-**Deployment in progress.**
+If the backend at `127.0.0.1:8000` is unreachable, `src/services/api.js` automatically falls back to an onboard simulation engine so the dashboard remains fully interactive and populated with realistic telemetry. The header status beacon and footer indicate whether data is `LIVE` or `SIMULATED`.
 
-The following will be added after deployment:
+## Project structure
 
-* 🌐 Live Application
-* 📄 Downloadable Mission Report (PDF)
-* 📸 Dashboard Screenshots
-* 🎥 Project Demonstration Video
+```
+src/
+  App.js                       Top-level layout assembly
+  index.js / index.css         Entry point + global mission-control theme primitives
+  hooks/
+    useTelemetry.js            Polls /telemetry, builds chart history + event log
+    useUtcClock.js             Live UTC mission clock
+  services/
+    api.js                     Axios client + simulated fallback for both endpoints
+  components/
+    Header.js                  Logo, mission name, phase, UTC clock, status beacon
+    StatusCardsRow.js           Altitude / Velocity / Fuel / Temp / Battery / Risk cards
+    StatusCard.js               Reusable status card primitive
+    MissionOverview.js          Decision / ML / Anomaly / Monitoring agent summary
+    TelemetryCharts.js          Recharts line charts (Altitude, Velocity, Fuel, Temp)
+    RiskPredictorPanel.js       Manual input form -> POST /predict
+    AgentActivityPanel.js       Per-agent status, output, timestamp
+    MissionEventLog.js          Terminal-style scrollable event log
+    Footer.js                   System status bar
+```
 
----
+## Design notes
 
-# 🔮 Future Enhancements
-
-* 📄 Downloadable Mission Report (PDF)
-* ☁️ Cloud Deployment
-* 🛰️ NASA Open API Integration
-* 🎙️ Voice-based Mission Assistant
-* 📊 Historical Mission Analytics
-* 🔐 Authentication & User Roles
-
----
-
-# 🎓 Learning Outcomes
-
-This project demonstrates practical implementation of:
-
-* Agentic AI
-* Explainable AI (XAI)
-* Machine Learning
-* FastAPI
-* React
-* WebSockets
-* Real-Time Dashboards
-* Multi-Agent Systems
-* Predictive Decision Support
-
----
-
-# 👩‍💻 Author
-
-**Anushree Britto**
-
-Final Year B.E. Artificial Intelligence & Data Science
-
-GitHub: https://github.com/Anushreebritto
-
----
-
-## ⭐ If you found this project interesting, please consider giving it a star!
+- Color system: deep space background (`#0B0F1A`), NASA blue accents (`#0B3D91`), cyan telemetry highlights (`#2DE2E6`), with amber/red reserved strictly for caution/critical states.
+- Panels use glassmorphism (translucent gradient + blur) with corner brackets, evoking targeting reticles / HUD framing common in real mission control software.
+- Typography: Orbitron for display/headers, Inter for body copy, JetBrains Mono for all telemetry values, labels, and the event log — numeric data is never set in a humanist sans.
+- Fully responsive: status cards and panels reflow from a 6-column wall-display layout down to a 2-column / single-column mobile layout.
