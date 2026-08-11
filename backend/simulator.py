@@ -4,22 +4,29 @@ import random
 def generate_telemetry(step=0):
     """
     NASA-style spacecraft telemetry simulator.
-    Mission progresses through:
-    Launch -> Orbit -> Descent
+
+    Mission progression:
+    LAUNCH -> ASCENT -> ORBIT -> DESCENT -> LANDING
     """
 
     # -------------------------------------------------
-    # Mission Phase
+    # MISSION PHASE
     # -------------------------------------------------
 
-    if step < 25:
+    if step < 20:
         phase = "LAUNCH"
 
-    elif step < 80:
+    elif step < 50:
+        phase = "ASCENT"
+
+    elif step < 90:
         phase = "ORBIT"
 
-    else:
+    elif step < 120:
         phase = "DESCENT"
+
+    else:
+        phase = "LANDING"
 
     # -------------------------------------------------
     # LAUNCH
@@ -27,15 +34,65 @@ def generate_telemetry(step=0):
 
     if phase == "LAUNCH":
 
-        altitude = min(400, step * 16 + random.uniform(-4, 4))
+        altitude = max(
+            0,
+            step * 8 + random.uniform(-3, 3)
+        )
 
-        velocity = min(7.8, step * 0.32 + random.uniform(-0.1, 0.1))
+        velocity = max(
+            0,
+            step * 1.8 + random.uniform(-1, 1)
+        )
 
-        fuel = max(45, 100 - step * 2.2 + random.uniform(-1, 1))
+        fuel = max(
+            70,
+            100 - step * 1.5 + random.uniform(-1, 1)
+        )
 
-        temperature = 35 + step * 1.2 + random.uniform(-2, 2)
+        temperature = (
+            35
+            + step * 0.7
+            + random.uniform(-2, 2)
+        )
 
-        battery = max(88, 100 - step * 0.35 + random.uniform(-0.5, 0.5))
+        battery = max(
+            90,
+            100 - step * 0.25 + random.uniform(-0.5, 0.5)
+        )
+
+    # -------------------------------------------------
+    # ASCENT
+    # -------------------------------------------------
+
+    elif phase == "ASCENT":
+
+        ascent_step = step - 20
+
+        altitude = min(
+            800,
+            160 + ascent_step * 21 + random.uniform(-5, 5)
+        )
+
+        velocity = min(
+            80,
+            36 + ascent_step * 1.5 + random.uniform(-1, 1)
+        )
+
+        fuel = max(
+            45,
+            70 - ascent_step * 0.8 + random.uniform(-1, 1)
+        )
+
+        temperature = (
+            50
+            + ascent_step * 0.25
+            + random.uniform(-2, 2)
+        )
+
+        battery = max(
+            80,
+            95 - ascent_step * 0.3 + random.uniform(-0.5, 0.5)
+        )
 
     # -------------------------------------------------
     # ORBIT
@@ -43,75 +100,102 @@ def generate_telemetry(step=0):
 
     elif phase == "ORBIT":
 
-        orbit_step = step - 25
+        orbit_step = step - 50
 
-        altitude = 400 + random.uniform(-6, 6)
+        altitude = 800 + random.uniform(-8, 8)
 
-        velocity = 7.8 + random.uniform(-0.08, 0.08)
+        velocity = 80 + random.uniform(-2, 2)
 
         fuel = max(
             20,
-            45 - orbit_step * 0.45 + random.uniform(-0.5, 0.5)
+            46 - orbit_step * 0.55 + random.uniform(-0.8, 0.8)
         )
 
-        temperature = 28 + random.uniform(-6, 6)
+        temperature = (
+            40
+            + random.uniform(-4, 4)
+        )
 
         battery = max(
-            60,
-            88 - orbit_step * 0.25 + random.uniform(-0.5, 0.5)
+            55,
+            80 - orbit_step * 0.35 + random.uniform(-0.5, 0.5)
         )
 
     # -------------------------------------------------
     # DESCENT
     # -------------------------------------------------
 
-    else:
+    elif phase == "DESCENT":
 
-        descent_step = step - 80
+        descent_step = step - 90
 
         altitude = max(
             0,
-            400 - descent_step * 14 + random.uniform(-5, 5)
+            800 - descent_step * 26.5 + random.uniform(-5, 5)
         )
 
         velocity = max(
             0,
-            7.8 - descent_step * 0.22 + random.uniform(-0.08, 0.08)
+            80 - descent_step * 2.6 + random.uniform(-1, 1)
         )
 
         fuel = max(
             3,
-            20 - descent_step * 0.32 + random.uniform(-0.5, 0.5)
+            20 - descent_step * 0.5 + random.uniform(-0.5, 0.5)
         )
 
-        temperature = min(
-    95,
-    45 + descent_step * 0.25 + random.uniform(-2, 2)
-)
+        temperature = (
+            45
+            + descent_step * 0.35
+            + random.uniform(-2, 2)
+        )
 
         battery = max(
             20,
-            60 - descent_step * 0.35 + random.uniform(-0.5, 0.5)
+            55 - descent_step * 0.8 + random.uniform(-0.5, 0.5)
         )
 
     # -------------------------------------------------
-    # Engine Status
+    # LANDING
+    # -------------------------------------------------
+
+    else:
+
+        altitude = 0
+
+        velocity = 0
+
+        fuel = max(
+            3,
+            5 + random.uniform(-0.5, 0.5)
+        )
+
+        temperature = (
+            45
+            + random.uniform(-2, 2)
+        )
+
+        battery = max(
+            20,
+            25 + random.uniform(-1, 1)
+        )
+
+    # -------------------------------------------------
+    # ENGINE STATUS
     # -------------------------------------------------
 
     engine_status = "OK"
 
     if fuel < 15:
-
         if random.random() < 0.25:
             engine_status = "WARNING"
 
     if fuel < 8:
-
         if random.random() < 0.45:
             engine_status = "CRITICAL"
 
     # -------------------------------------------------
-    # Telemetry Dictionary
+    # TELEMETRY
     # -------------------------------------------------
 
     telemetry = {

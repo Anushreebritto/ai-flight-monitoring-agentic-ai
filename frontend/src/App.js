@@ -11,14 +11,22 @@ import useTelemetry from "./hooks/useTelemetry";
 import MissionTimeline from "./components/MissionTimeline";
 
 export default function App() {
+  console.log("ENV:", process.env.REACT_APP_API_URL);
   const { snapshot, history, eventLog, connection } = useTelemetry();
 
   const missionPhase = useMemo(() => {
-    const level = snapshot?.telemetry?.risk_level;
-    if (level === "CRITICAL") return "CONTINGENCY";
-    if (level === "ELEVATED") return "ORBIT — CAUTION";
-    return "ORBIT — NOMINAL OPS";
-  }, [snapshot]);
+  const phase = snapshot?.telemetry?.mission_phase;
+
+  const phaseLabels = {
+    LAUNCH: "LAUNCH — NOMINAL OPS",
+    ASCENT: "ASCENT — NOMINAL OPS",
+    ORBIT: "ORBIT — NOMINAL OPS",
+    DESCENT: "DESCENT — NOMINAL OPS",
+    LANDING: "LANDING — NOMINAL OPS",
+  };
+
+  return phaseLabels[phase] || "LAUNCH — NOMINAL OPS";
+}, [snapshot]);
 
   return (
     <div className="mc-backdrop min-h-screen text-mc-text">

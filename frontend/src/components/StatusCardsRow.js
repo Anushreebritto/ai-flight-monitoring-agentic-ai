@@ -77,7 +77,7 @@ const riskLevel =
       />
       <StatusCard
         label="Velocity"
-        value={velocity.toLocaleString(undefined, { maximumFractionDigits: 0 })}
+        value={velocity.toFixed(1)}
         unit="m/s"
         icon={Icon.velocity}
         state="nominal"

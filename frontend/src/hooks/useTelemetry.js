@@ -35,6 +35,8 @@ export default function useTelemetry() {
 
       setConnection(source === "live" ? "LIVE" : "SIMULATED");
       setSnapshot(data);
+      console.log("FRONTEND TELEMETRY:", data.telemetry);
+      console.log("FRONTEND MISSION PHASE:", data.telemetry?.mission_phase);
 
       tCounter.current += 1;
       setHistory((prev) => {
